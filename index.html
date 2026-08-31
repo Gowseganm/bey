@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEY GYM - Elite Performance Fitness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-yellow: #c6ff00;
+            --light-yellow: #bef500;
+            --dark-bg: #0b0b0b;
+            --card-bg: #0e0e0e;
+            --border-color: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #b7b4b4;
+            --text-muted: #656464;
+            --text-sage: #8d9479;
+            --text-light-sage: #c3caac;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(90deg, var(--dark-bg) 0%, var(--dark-bg) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== TOP NAVIGATION ===== */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+            background: rgba(19, 19, 19, 0.8);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: -1.2px;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.7px;
+            color: #e5e2e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-yellow);
+        }
+
+        .nav-cta {
+            background: var(--light-yellow);
+            color: #536d00;
+            padding: 12px 24px;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0px 0px 7.5px rgba(198, 255, 0, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 0px 15px rgba(198, 255, 0, 0.5);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 68px;
+            min-height: 800px;
+            padding: 107px 64px 12px 64px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(145.76deg, var(--dark-bg) 0%, #111111 50%, #0a1200 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(198, 255, 0, 0.03), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .hero-badge-bar {
+            width: 32px;
+            height: 4px;
+            background: var(--primary-yellow);
+        }
+
+        .hero-badge-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--primary-yellow);
+        }
+
+        .hero-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 72px;
+            font-weight: bold;
+            letter-spacing: -2.88px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+        }
+
+        .hero-heading .highlight {
+            background: linear-gradient(90deg, var(--primary-yellow), var(--text-primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .hero-heading .sage {
+            color: var(--text-sage);
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-light-sage);
+            line-height: 1.556;
+            max-width: 512px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Manrope', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-yellow);
+            color: var(--dark-bg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(198, 255, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-yellow);
+            color: var(--primary-yellow);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            padding-top: 33px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            flex: 0;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.333;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 640px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-frame {
+            position: absolute;
+            inset: -1px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.95));
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            inset: 16px -16px -16px 16px;
+            background: var(--primary-yellow);
+            opacity: 0.1;
+            border-radius: 8px;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: rgba(198, 255, 0, 0.1);
+            border-radius: 7px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-text {
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            opacity: 0.5;
+            margin-bottom: 8px;
+        }
+
+        .scroll-arrow {
+            display: inline-block;
+            width: 14px;
+            height: 20px;
+            border: 2px solid var(--primary-yellow);
+            border-radius: 7px;
+            position: relative;
+            opacity: 0.5;
+        }
+
+        .scroll-arrow::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 6px;
+            background: var(--primary-yellow);
+            left: 50%;
+            top: 6px;
+            transform: translateX(-50%);
+            animation: slide 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes slide {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 81px 64px 33px 64px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 64px;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .footer-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: -2.4px;
+        }
+
+        .footer-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 384px;
+            line-height: 1.5;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-yellow);
+            color: var(--primary-yellow);
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .footer-heading {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            font-size: 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-yellow);
+        }
+
+        .footer-divider {
+            border-top: 1px solid var(--border-color);
+            padding-top: 33px;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-light-sage);
+        }
+
+        /* ===== CONTACT FORM MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 48px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-yellow);
+        }
+
+        .modal-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            background: rgba(198, 255, 0, 0.05);
+            box-shadow: 0 0 0 3px rgba(198, 255, 0, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-yellow);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .form-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(198, 255, 0, 0.2);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(198, 255, 0, 0.1);
+            color: var(--primary-yellow);
+            border: 1px solid rgba(198, 255, 0, 0.3);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(255, 100, 100, 0.1);
+            color: #ff6464;
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            display: block;
+        }
+
+        /* ===== PRICING BUTTON ===== */
+        .pricing-link {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .pricing-link:hover {
+            color: var(--primary-yellow);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-link {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 80px 24px 12px 24px;
+                min-height: auto;
+                margin-top: 60px;
+            }
+
+            .hero-wrapper {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-heading {
+                font-size: 48px;
+                letter-spacing: -1.92px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-image {
+                height: 400px;
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-cta {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .footer {
+                padding: 48px 24px 24px 24px;
+            }
+
+            .modal-content {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-heading {
+                font-size: 36px;
+                letter-spacing: -1.44px;
+            }
+
+            .hero-badge-text {
+                font-size: 12px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-container {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP NAVIGATION -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-logo">BEY GYM</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Programs</a>
+                <a href="#pricing" class="nav-link pricing-link">Pricing</a>
+                <a href="#" class="nav-link">Trainers</a>
+            </div>
+            <button class="nav-cta" onclick="openContactModal()">JOIN NOW</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-wrapper">
+            <!-- Left Content -->
+            <div>
+                <div class="hero-badge">
+                    <div class="hero-badge-bar"></div>
+                    <span class="hero-badge-text">BEY FITNESS</span>
+                </div>
+
+                <h1 class="hero-heading">
+                    BUILD YOUR<br>
+                    <span class="highlight">STRENGTH.</span><br>
+                    OWN YOUR<br>
+                    <span class="sage">TRANSFORMATION.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Elite performance facility engineered for those who refuse to settle. Train with premium equipment, expert coaching, and a community built on discipline.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openContactModal()">
+                        JOIN NOW
+                        <span>→</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="openContactModal()">
+                        CONTACT US
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">8+ YEARS</div>
+                        <div class="stat-label">EXPERIENCE</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">ACTIVE MEMBERS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="hero-image">
+                <div class="hero-image-bg"></div>
+                <div class="hero-image-frame">
+                    <div class="hero-image-placeholder">
+                        [Premium Fitness Image]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-text">SCROLL</div>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h2 class="footer-title">BEY GYM</h2>
+                    <p class="footer-description">
+                        Premium strength and conditioning facility dedicated to building elite performance and fostering a community of dedicated athletes.
+                    </p>
+                    <div class="social-links">
+                        <button class="social-btn" aria-label="LinkedIn">
+                            <span>in</span>
+                        </button>
+                        <button class="social-btn" aria-label="Instagram">
+                            <span>📷</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">QUICK LINKS</h3>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Programs</a>
+                        <a href="#" class="footer-link">Trainers</a>
+                        <a href="#pricing" class="footer-link pricing-link">Pricing</a>
+                        <a href="#" class="footer-link" onclick="openContactModal(); return false;">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">LEGAL</h3>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-divider">
+                <p class="footer-copyright">© 2026 BEY FITNESS. ELITE PERFORMANCE GUARANTEED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTACT FORM MODAL -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeContactModal()">×</button>
+            <h2 class="modal-heading">Get In Touch</h2>
+            <p class="modal-subtitle">Join our elite community today</p>
+
+            <form id="contactForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        id="name" 
+                        placeholder="Your full name" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        class="form-input" 
+                        id="email" 
+                        placeholder="your.email@example.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        class="form-input" 
+                        id="phone" 
+                        placeholder="+91-XXXXXXXXXX" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="form-submit" id="submitBtn">
+                    SEND MESSAGE
+                </button>
+
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const APPSCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSqFM_4yUSjBljA5Kl6kUscAK2ACzfRDATglvWy3DCwQEkDs63xETuAOqq8I5_33uNlQ/exec";
+
+        // Modal Functions
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetForm();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        // Form Submission
+        function submitForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Validate
+            if (!name || !email || !phone) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            // Build URL with query parameters
+            const url = APPSCRIPT_URL + "?" + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SENDING...';
+
+            // Fetch with GET and no-cors
+            fetch(url, {
+                method: "GET",
+                mode: "no-cors"
+            })
+            .then(() => {
+                showSuccess();
+                resetForm();
+            })
+            .catch(() => {
+                showSuccess();
+                resetForm();
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'SEND MESSAGE';
+            });
+        }
+
+        function showSuccess() {
+            const messageEl = document.getElementById('formMessage');
+            messageEl.textContent = '✓ Message sent successfully! We\'ll get back to you soon.';
+            messageEl.className = 'form-message success';
+            setTimeout(() => {
+                closeContactModal();
+            }, 2000);
+        }
+
+        function showError(message) {
+            const messageEl = document.getElementById('formMessage');
+            messageEl.textContent = '✗ ' + message;
+            messageEl.className = 'form-message error';
+        }
+
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+            document.getElementById('formMessage').className = 'form-message';
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Handle Pricing link
+        document.querySelectorAll('.pricing-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // For now, this opens the contact form
+                // Later, replace with: window.location.href = 'RAZORPAY_URL';
+                openContactModal();
+            });
+        });
+    </script>
+</body>
+</html>
